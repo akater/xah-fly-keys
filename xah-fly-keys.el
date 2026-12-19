@@ -153,6 +153,8 @@
 ;; s------------------------------
 ;;; Code:
 
+(eval-when-compile (setq-local byte-compile-warnings '(not docstrings-wide)))
+
 (require 'dired)
 (require 'dired-x)
 (require 'seq)
@@ -3662,7 +3664,7 @@ Version: 2024-04-22"
 
        ("t ," . sort-numeric-fields)
        ("t ." . xah-sort-lines)
-       ("t a" . nil)
+       ("t a" . sudo-edit)
        ("t b" . xah-backward-punct)
        ("t c" . copy-matching-lines)
        ("t d" . mark-defun)
@@ -3736,37 +3738,39 @@ Version: 2024-04-22"
      '(("SPC" . xah-fly-leader-key-map)
        ("'" . xah-reformat-lines)
        ("," . xah-shrink-whitespaces)
-       ("-" . delete-other-windows)
+       ("(" . delete-other-windows)
        ("." . backward-kill-word)
        ("/" . hippie-expand)
        (";" . xah-comment-dwim)
-       ("[" . split-window-below)
+       ("]" . split-window-below)
        ("\\" . xah-cycle-hyphen-lowline-space)
-       ("]" . split-window-right)
+       ("}" . split-window-right)
        ("`" . other-frame)
 
        ("a" . execute-extended-command)
-       ("b" . isearch-forward)
-       ("c" . previous-line)
+       ;; ("b" . isearch-forward)
+       ("b" . backward-word)
+       ("c" . backward-char)
        ("d" . xah-beginning-of-line-or-block)
-       ("e" . xah-smart-delete)
+       ("e" . xah-akater-smart-delete)
        ("E" . delete-backward-char)
        ("f" . undo)
-       ("g" . backward-word)
-       ("h" . backward-char)
+       ;; ("g" . backward-word)
+       ("g" . isearch-forward)
+       ("t" . forward-char)
        ("i" . xah-extend-selection)
 
        ("j" . xah-copy-line-or-region)
        ("k" . xah-paste-or-paste-previous)
        ("l" . xah-insert-space-before)
        ("m" . xah-backward-left-bracket)
-       ("n" . forward-char)
+       ("n" . previous-line)
        ("o" . open-line)
        ("p" . kill-word)
        ("q" . xah-cut-line-or-region)
        ("r" . forward-word)
        ("s" . xah-end-of-line-or-block)
-       ("t" . next-line)
+       ("h" . next-line)
        ("u" . xah-fly-insert-mode-activate)
        ("v" . xah-forward-right-bracket)
        ("w" . xah-next-window-or-frame)
@@ -3791,7 +3795,7 @@ Version: 2024-04-22"
   (global-set-key (kbd "<help>") nil)
   (global-set-key (kbd "<f1>") nil))
 
-  (global-set-key (kbd "M-SPC") #'xah-fly-command-mode-activate)
+  (global-set-key (kbd "C-t") #'xah-fly-command-mode-activate)
 
 (when xah-fly-use-meta-key
 
@@ -3873,22 +3877,22 @@ Version: 2024-04-22"
   (global-set-key (kbd "C--") #'text-scale-decrease)
   (global-set-key (kbd "C-=") #'text-scale-increase)
 
-  (global-set-key (kbd "C-SPC") #'xah-fly-command-mode-activate)
+  (global-set-key (kbd "C-t") #'xah-fly-command-mode-activate)
 
   (global-set-key (kbd "C-S-n") #'make-frame-command)
   (global-set-key (kbd "C-S-s") #'write-file)
   (global-set-key (kbd "C-S-t") #'xah-open-last-closed)
 
-  (global-set-key (kbd "C-a") #'mark-whole-buffer)
+  ;; (global-set-key (kbd "C-a") #'mark-whole-buffer)
 
-  (global-set-key (kbd "C-n") #'xah-new-empty-buffer)
+  ;; (global-set-key (kbd "C-n") #'xah-new-empty-buffer)
   (global-set-key (kbd "C-o") #'find-file)
 
   (global-set-key (kbd "C-s") #'save-buffer)
-  (global-set-key (kbd "C-t") #'hippie-expand)
-  (global-set-key (kbd "C-v") #'yank)
+  ;; (global-set-key (kbd "C-t") #'hippie-expand)
+  ;; (global-set-key (kbd "C-v") #'yank)
   (global-set-key (kbd "C-w") #'xah-close-current-buffer)
-  (global-set-key (kbd "C-y") #'undo-redo)
+  ;; (global-set-key (kbd "C-y") #'undo-redo)
   (global-set-key (kbd "C-z") #'undo)
   ;;
   )
